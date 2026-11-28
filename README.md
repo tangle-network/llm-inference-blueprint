@@ -69,6 +69,15 @@ atomically point `/opt/tangle-operator/current` at that directory. Retain the
 previous release for recovery. Install private config at
 `/etc/tangle-operator/config.json` (mode 0600), with its nonce store under
 `/var/lib/tangle-operator/`; the service user must own config and state.
+The operator's backend is two more user units under `~/.config/systemd/user/`.
+[ollama.service](deploy/systemd/ollama.service) serves the model with Ollama's
+own device selection, which places every layer on GTR's integrated GPU.
+[ollama-shim.service](deploy/systemd/ollama-shim.service) runs
+[ollama_health_shim.py](deploy/ollama/ollama_health_shim.py) from
+`~/.tangle-operator/` in a virtualenv with `aiohttp`: it answers the operator's
+`/health` probe and proxies every other path to Ollama. Enable both before the
+operator. A system-level `ollama.service` stays disabled; its drop-ins never
+reach the user unit.
 Install [gtr-operator.service](deploy/systemd/gtr-operator.service) at
 `/etc/systemd/user/gtr-operator.service`. Preserve any existing user unit outside
 the systemd search path before replacing it. With `ollama-shim.service` running,
