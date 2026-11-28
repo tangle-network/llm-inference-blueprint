@@ -1,0 +1,12 @@
+[Unit]
+Description=Ollama /health shim for the Tangle operator backend probe
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.tangle-operator/venv/bin/python %h/.tangle-operator/ollama_health_shim.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

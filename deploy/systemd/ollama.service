@@ -1,0 +1,9 @@
+[Unit]
+Description=Ollama LLM server
+[Service]
+ExecStart=/usr/local/bin/ollama serve
+Restart=always
+RestartSec=5
+Environment=OLLAMA_KEEP_ALIVE=30m
+[Install]
+WantedBy=default.target
